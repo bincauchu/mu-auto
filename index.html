@@ -19,6 +19,7 @@ h1{font:800 clamp(56px,15vw,96px)/.84 Grenze,"Be Vietnam Pro",serif;margin:0;col
 .tai:hover{background:linear-gradient(#ffe6a8,#f0b850)}.tai:active{transform:translateY(5px);box-shadow:0 1px 0 #8a4f17}
 .tai svg{width:24px;height:24px}
 a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.mua{display:inline-block;margin:0 0 0 22px;color:var(--vang);font-weight:700;font-size:18px;text-underline-offset:5px}[hidden]{display:none!important}
 .ban{display:block;margin-top:20px;font-size:15px;color:#f0cfbd}
 /* Máy đang chạy app: cảnh núi lửa bên trái, cột phím bên phải */
 .may{background:#0a0506;border:2px solid #7d5140;border-radius:26px;padding:10px;box-shadow:0 26px 60px #0009;display:grid;grid-template-columns:minmax(0,1fr) 34%;aspect-ratio:16/9;gap:6px;width:100%;max-width:620px;justify-self:center}
@@ -42,14 +43,14 @@ ol li::before{content:counter(b);height:38px;border-radius:9px;background:var(--
 ol li span{padding-top:5px}
 .key{padding:52px 0 64px}.key ul{margin:0 0 34px;padding:0;list-style:none;display:grid;gap:14px 40px}
 .key li{padding-left:18px;position:relative;color:var(--mo)}.key li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;background:var(--lua);transform:rotate(45deg)}.key b{color:var(--chu)}
-@media(max-width:600px){.tai{width:100%}}
+@media(max-width:600px){.tai{width:100%}.mua{display:block;margin:20px 0 0;text-align:center}}
 @media(min-width:720px){.lam dl{grid-template-columns:repeat(3,1fr)}.hai,.key ul{grid-template-columns:1fr 1fr}}
 @media(min-width:900px){.dau{padding:72px 0 84px}.dau .khung{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <header class="dau"><div class="khung">
 <div><h1>MU Idle Controls</h1><p>Tự về bãi, tự săn boss, tự leo tháp. Bật lên rồi để máy cày.</p>
-<a class="tai" href="MU-Idle-3.30.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.500 10l5.500 5.500 5.500-5.500M4 20.500h16"/></svg>Tải app</a>
+<a class="tai" href="MU-Idle-3.30.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.500 10l5.500 5.500 5.500-5.500M4 20.500h16"/></svg>Tải app</a><a class="mua" href="mua/" hidden></a>
 <span class="ban">Bản 3.30 cho Android 7 trở lên, 89 KB</span></div>
 <div class="may" role="img" aria-label="Hình minh họa app: cảnh game bên trái, cột phím điều khiển bên phải">
 <div class="canh"><svg viewBox="0 0 380 330" preserveAspectRatio="xMidYMax slice">
@@ -87,5 +88,6 @@ ol li span{padding-top:5px}
 <li><b>Có bản mới thì cài đè.</b> Không phải nhập lại key.</li>
 <li><b>Lỡ xóa app</b> thì cài lại rồi nhập key cũ.</li>
 <li><b>Đổi máy hoặc chưa có key</b> thì nhắn người gửi link này.</li></ul>
-<a class="tai" href="MU-Idle-3.30.apk" download>Tải app bản 3.30</a></div></section>
+<a class="tai" href="MU-Idle-3.30.apk" download>Tải app bản 3.30</a><a class="mua" href="mua/" hidden></a></div></section>
+<script src="mua/tai-khoan.js"></script><script>if(window.NHAN&&NHAN.length)document.querySelectorAll(".mua").forEach(function(a){a.textContent="Mua key "+GIA.toLocaleString("vi-VN")+"đ";a.hidden=false})</script>
 </body></html>
