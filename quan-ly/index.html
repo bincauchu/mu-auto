@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Quản lý key</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;connect-src https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com;base-uri 'none';form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='5' cy='8' r='3.5' fill='none' stroke='%2371c5a0' stroke-width='2'/%3E%3Cpath d='M8.5 8H15v3M12 8v2.500' fill='none' stroke='%2371c5a0' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--nen:#020507;--o:#071014;--vien:#4b5a5e;--chu:#f2f6f5;--mo:#a2afae;--xanh:#74cda5;--do:#e79a80;--lam:#93b3e6}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0 auto;max-width:760px;padding:20px 14px 60px;background:var(--nen);color:var(--chu);font:16px/1.5 Roboto,system-ui,sans-serif}
+h1{font-size:30px;line-height:1.15;margin:0}h2{font-size:19px;margin:0}p{margin:6px 0;color:var(--mo);font-size:14px}
+button,input,select{font:inherit;color:inherit;background:var(--o);border:1px solid var(--vien);border-radius:12px;min-height:44px;padding:8px 14px}
+button{font-weight:600;cursor:pointer}button:disabled{opacity:.5}input,select{width:100%}
+:focus-visible{outline:2px solid var(--xanh);outline-offset:2px}
+.chinh{background:var(--xanh);border-color:var(--xanh);color:#04120c}.do{color:var(--do)}
+.hang{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.the{border:1px solid var(--vien);border-radius:14px;background:var(--o);padding:14px;margin-top:12px}
+#so{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 0}
+#so div{border:1px solid var(--vien);border-radius:12px;padding:8px 10px;font-size:13px;color:var(--mo);display:flex;flex-wrap:wrap;gap:0 8px;align-items:center}#so b{font-size:26px;font-weight:500;color:var(--xanh)}
+summary{cursor:pointer;font-weight:600;font-size:17px}label{display:block;margin-top:12px;font-size:14px;color:var(--mo)}label>*{margin-top:4px}
+.k h3{font-size:17px;margin:0;overflow-wrap:anywhere}.k .ma{font:14px/1.5 ui-monospace,monospace;color:var(--mo)}.k .nut{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tt{font-size:13px;white-space:nowrap;color:var(--xanh)}.tt.cho{color:var(--lam)}.tt.hong{color:var(--do)}
+dialog{border:1px solid var(--vien);border-radius:16px;background:#0a1519;color:var(--chu);width:min(420px,calc(100vw - 28px));padding:18px}dialog::backdrop{background:#000b}
+dialog .hang{margin-top:16px;justify-content:flex-end}#moi{white-space:pre-wrap;font:15px/1.7 ui-monospace,monospace;overflow-wrap:anywhere;user-select:all}
+#bao{position:fixed;left:14px;right:14px;bottom:18px;margin:auto;max-width:480px;background:#e9f3ef;color:#06120d;border-radius:12px;padding:11px 14px;text-align:center}
+#cua{max-width:380px;margin:12vh auto 0}#loi{color:var(--do);min-height:24px}
+</style></head><body>
+<form id="cua" hidden><h1>Quản lý key</h1><p>Chỉ tài khoản chủ mới vào được.</p>
+<label>Email<input id="email" type="email" autocomplete="username" required></label>
+<label>Mật khẩu<input id="mk" type="password" autocomplete="current-password" required></label>
+<p id="loi" role="alert"></p><button class="chinh" style="width:100%">Đăng nhập</button></form>
+<main id="app" hidden>
+<div class="hang"><h1>Quản lý key</h1><button id="lam">Làm mới</button></div>
+<p>Thời hạn bắt đầu từ lần kích hoạt đầu tiên. Mỗi mã một máy.</p>
+<div id="so"></div>
+<details class="the"><summary>Tạo mã mới</summary><form id="tao">
+<label>Tên người dùng<input id="ten" maxlength="60" required placeholder="Ví dụ: Đạt K9"></label>
+<label>Thời hạn<select id="han"></select></label>
+<label id="onk" hidden>Số ngày<input id="nk" type="number" min="1" max="3650" value="15"></label>
+<label>Số lượng mã<input id="sl" type="number" min="1" max="20" value="1" required></label>
+<button class="chinh" style="width:100%;margin-top:16px">Tạo mã</button></form></details>
+<div class="hang" style="margin-top:24px"><h2>Danh sách key</h2><select id="loc" style="width:auto" aria-label="Lọc"><option value="">Tất cả<option value="dung">Đang dùng<option value="cho">Chưa kích hoạt<option value="het">Hết hạn<option value="thu">Đã thu hồi</select></div>
+<input id="tim" type="search" placeholder="Tìm tên hoặc mã…" aria-label="Tìm" style="margin-top:10px">
+<div id="ds"></div>
+<p style="margin-top:28px"><button id="thoat">Đăng xuất</button></p></main>
+<dialog id="hop"><h2 id="ht"></h2><div id="hn"></div><div class="hang"><button id="hk">Đóng</button><button id="hd" class="chinh"></button></div></dialog>
+<div id="bao" role="status" hidden></div>
+<script>{
+/* Mã web này không phải bí mật. Ai quản lý được key do luật trên Firebase quyết định. */
+const KHOA='AIzaSyB-1RacvKd4kqn9r2YZPWOTvwXfYFPnlCo',GOC='https://firestore.googleapis.com/v1/',DN='https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword',GH='https://securetoken.googleapis.com/v1/token';
+const DB='projects/gen-lang-client-0984762188/databases/(default)/documents',NGAY=864e5,LS='mukey.phien';
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const HAN=[[1,'1 ngày'],[7,'7 ngày'],[30,'30 ngày'],[90,'90 ngày'],[180,'180 ngày'],[365,'1 năm'],[0,'Vĩnh viễn'],['k','Số ngày khác']];
+const LOI={MANG:'Mất mạng. Hãy thử lại.',BAN:'Máy chủ đang bận hoặc hết lượt trong ngày. Hãy thử lại sau.',CAM:'Tài khoản này chưa được cấp quyền quản lý key, hoặc luật Firebase chưa cập nhật.',HET_PHIEN:'Hết phiên đăng nhập. Hãy đăng nhập lại.',KHONG_CO:'Tài khoản này chưa được cấp quyền quản lý key.',DOI:'Key vừa thay đổi ở nơi khác. Đã tải lại, hãy làm lại.',INVALID_LOGIN_CREDENTIALS:'Sai email hoặc mật khẩu.',INVALID_PASSWORD:'Sai email hoặc mật khẩu.',EMAIL_NOT_FOUND:'Sai email hoặc mật khẩu.',TOO_MANY_ATTEMPTS_TRY_LATER:'Thử sai nhiều lần quá. Hãy đợi vài phút.'};
+const loiGi=e=>LOI[e.message]||'Có lỗi: '+e.message;
+let phien=null,ds=[];
+const cat=v=>{try{v?localStorage.setItem(LS,JSON.stringify(v)):localStorage.removeItem(LS)}catch{}},nho=()=>{try{return JSON.parse(localStorage.getItem(LS))}catch{return null}};
+async function goi(url,opt){
+  let r,j={};try{r=await fetch(url,{cache:'no-store',...opt})}catch{throw Error('MANG')}
+  try{j=await r.json()}catch{}
+  if(r.ok)return j;
+  const st=j.error?.status;
+  throw Error(st==='FAILED_PRECONDITION'||st==='ALREADY_EXISTS'||st==='ABORTED'?'DOI':r.status===404?'KHONG_CO':r.status===403?'CAM':r.status===401?'HET_PHIEN':r.status===429||r.status>=500?'BAN':String(j.error?.message||r.status).split(' ')[0]);
+}
+const nhan=(id,rt,uid,s)=>{phien={id,rt,uid,het:Date.now()+(s-120)*1e3};cat({rt,uid})};
+async function giaHanPhien(){
+  const c=phien||nho();if(!c?.rt)throw Error('HET_PHIEN');
+  let j;try{j=await goi(GH+'?key='+KHOA,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({grant_type:'refresh_token',refresh_token:c.rt})})}
+  catch(e){throw ['MANG','BAN'].includes(e.message)?e:Error('HET_PHIEN')}
+  nhan(j.id_token,j.refresh_token,j.user_id,+j.expires_in);
+}
+async function kho(path,body){
+  if(!phien?.id||Date.now()>phien.het)await giaHanPhien();
+  const lam=()=>goi(GOC+DB+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+phien.id,...body&&{'Content-Type':'application/json'}},body:body&&JSON.stringify(body)});
+  try{return await lam()}catch(e){if(e.message!=='HET_PHIEN')throw e;await giaHanPhien();return lam()}
+}
+const chu=v=>({stringValue:v}),so=v=>({integerValue:String(v)}),co=v=>({booleanValue:v}),rong={nullValue:null};
+const luc=v=>v?.timestampValue?Date.parse(v.timestampValue):0;
+const bay=()=>Date.now();
+function docKey(d){
+  const f=d.fields||{},k={ma:d.name.split('/').pop(),ban:d.updateTime,ten:f.ten?.stringValue||'',ngay:+(f.ngay?.integerValue||0),tao:luc(f.tao),may:f.may?.stringValue||'',bat:luc(f.kichHoat),thu:!!f.thuHoi?.booleanValue,thay:luc(f.thay)};
+  k.het=k.ngay&&k.bat?k.bat+k.ngay*NGAY:0;return k;
+}
+const tt=k=>k.thu?'thu':k.het&&k.het<=bay()?'het':k.bat?'dung':'cho';
+const TT={thu:['Đã thu hồi','hong'],het:['Hết hạn','hong'],dung:['Đang dùng',''],cho:['Chưa kích hoạt','cho']};
+const gio=t=>new Date(t).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'});
+const ngan=m=>m.slice(0,11)+'…'+m.slice(-4);
+function ve(){
+  const n=t=>ds.filter(k=>tt(k)===t).length,q=$('tim').value.trim().toLowerCase(),l=$('loc').value;
+  $('so').innerHTML=[[ds.length,'Tổng số mã'],[n('dung'),'Đang dùng'],[n('cho'),'Chưa kích hoạt']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
+  const x=ds.filter(k=>(!l||tt(k)===l)&&(!q||k.ten.toLowerCase().includes(q)||k.ma.toLowerCase().includes(q)));
+  $('ds').innerHTML=x.map(k=>{const [c,m]=TT[tt(k)];return `<article class="the k" data-ma="${esc(k.ma)}"><div class="hang"><h3>${esc(k.ten)}</h3><span class="tt ${m}">${c}</span></div>
+<div class="ma">${esc(ngan(k.ma))}</div><p>${k.bat?(k.het?'HSD: '+gio(k.het):'Vĩnh viễn'):(k.ngay?k.ngay+' ngày, tính từ lúc kích hoạt':'Vĩnh viễn')}<br>Máy: ${k.may?esc(k.may.slice(0,12)):'Chưa gắn'}${k.thay?'<br>Mở app gần nhất: '+gio(k.thay):''}</p>
+<div class="nut"><button data-v="chep">Chép mã</button><button data-v="gia">Gia hạn</button>${k.may?'<button data-v="go">Đổi máy</button>':''}<button data-v="thu" class="${k.thu?'':'do'}">${k.thu?'Mở lại':'Thu hồi'}</button></div></article>`}).join('')||`<p>${ds.length?'Không có key nào khớp.':'Chưa có key nào. Bấm “Tạo mã mới” để tạo key đầu tiên.'}</p>`;
+}
+async function tai(){
+  const l=[];let t='';
+  do{const j=await kho('/muKey?pageSize=300'+(t&&'&pageToken='+encodeURIComponent(t)));l.push(...j.documents||[]);t=j.nextPageToken}while(t);
+  ds=l.map(docKey).sort((a,b)=>b.tao-a.tao||(a.ma<b.ma?-1:1));ve();
+}
+let hen;const bao=t=>{$('bao').textContent=t;$('bao').hidden=false;clearTimeout(hen);hen=setTimeout(()=>$('bao').hidden=true,4000)};
+async function chep(t){try{await navigator.clipboard.writeText(t);bao('Đã chép.')}catch{hoi('Chép mã','<div id="moi">'+esc(t)+'</div>')}}
+/* Hộp hỏi: trả về true khi bấm nút chính */
+function hoi(ten,noi,nut,do_){
+  $('ht').textContent=ten;$('hn').innerHTML=noi;$('hd').hidden=!nut;$('hd').textContent=nut||'';$('hd').className=do_?'do':'chinh';$('hk').textContent=nut?'Thôi':'Đóng';
+  if($('hop').open)$('hop').close();$('hop').returnValue='';$('hop').showModal();
+  return new Promise(r=>{$('hop').onclose=()=>r($('hop').returnValue==='ok')});
+}
+$('hk').onclick=()=>$('hop').close('');$('hd').onclick=()=>$('hop').close('ok');
+/* Sửa đúng bản đang xem: nếu key vừa đổi ở nơi khác thì máy chủ từ chối */
+const sua=(k,f)=>kho(':commit',{writes:[{update:{name:DB+'/muKey/'+k.ma,fields:f},updateMask:{fieldPaths:Object.keys(f)},currentDocument:{updateTime:k.ban}}]});
+const taoMa=()=>'HUYDZ-'+[...crypto.getRandomValues(new Uint8Array(10))].map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+const chon=(id,s)=>`<select id="${id}">${HAN.filter(h=>h[0]!=='k').map(([v,t])=>`<option value="${v}"${v===s?' selected':''}>${t}</option>`).join('')}</select>`;
+async function lam(nut,viec,xong){
+  if(nut.disabled)return;nut.disabled=true;
+  try{await viec();await tai();if(xong)bao(xong)}
+  catch(e){if(e.message==='HET_PHIEN')return ra(LOI.HET_PHIEN);bao(loiGi(e));if(e.message==='DOI')tai().catch(()=>{})}
+  finally{nut.disabled=false}
+}
+$('ds').onclick=async e=>{
+  const b=e.target.closest('[data-v]');if(!b)return;
+  const k=ds.find(x=>x.ma===b.closest('[data-ma]').dataset.ma),v=b.dataset.v,ten='<b>'+esc(k.ten)+'</b>';
+  if(v==='chep')return chep(k.ma);
+  if(v==='gia'){
+    if(!await hoi('Gia hạn','<p>Cộng thêm thời gian cho '+ten+'.</p><label>Thêm'+chon('them',30)+'</label>','Gia hạn'))return;
+    const n=+$('them').value;
+    /* Đã hết hạn thì tính tiếp từ bây giờ, còn hạn thì cộng vào hạn cũ. Key vĩnh viễn giữ nguyên. */
+    if(!k.ngay&&n)return bao('Key này đang là vĩnh viễn, không cần gia hạn.');
+    const goc=k.het&&k.het<=bay()?Math.ceil((bay()-k.bat)/NGAY):k.ngay;
+    return lam(b,()=>sua(k,{ngay:so(n?goc+n:0)}),'Đã gia hạn.');
+  }
+  if(v==='go'){
+    if(await hoi('Đổi máy','<p>Gỡ '+ten+' khỏi máy đang dùng. Auto ở máy cũ sẽ dừng trong khoảng 10 phút, sau đó key nhập được ở một máy khác. Hạn dùng giữ nguyên.</p>','Gỡ máy',1))lam(b,()=>sua(k,{may:chu(''),phien:chu('')}),'Đã gỡ. Giờ nhập key ở máy mới được.');
+    return;
+  }
+  if(k.thu)return lam(b,()=>sua(k,{thuHoi:co(false)}),'Đã mở lại key.');
+  if(await hoi('Thu hồi key','<p>Auto của '+ten+' sẽ dừng trong khoảng 10 phút. Anh mở lại được bất cứ lúc nào.</p>','Thu hồi',1))lam(b,()=>sua(k,{thuHoi:co(true)}),'Đã thu hồi.');
+};
+$('han').innerHTML=HAN.map(([v,t])=>`<option value="${v}"${v===30?' selected':''}>${t}</option>`).join('');
+$('han').onchange=()=>$('onk').hidden=$('han').value!=='k';
+$('tao').onsubmit=e=>{
+  e.preventDefault();
+  const ten=$('ten').value.trim(),n=Math.min(20,Math.max(1,+$('sl').value|0)),ngay=$('han').value==='k'?+$('nk').value|0:+$('han').value;
+  if(!ten)return bao('Hãy nhập tên người dùng.');
+  if($('han').value==='k'&&!(ngay>=1&&ngay<=3650))return bao('Số ngày phải từ 1 đến 3650.');
+  const ma=Array.from({length:n},taoMa);
+  lam(e.submitter||$('tao').querySelector('button'),async()=>{
+    await kho(':commit',{writes:ma.map((m,i)=>({update:{name:DB+'/muKey/'+m,fields:{ten:chu(n>1?ten.slice(0,56)+' '+(i+1):ten),ngay:so(ngay),may:chu(''),kichHoat:rong,thuHoi:co(false),thay:rong,phien:chu('')}},updateTransforms:[{fieldPath:'tao',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}}))});
+    $('ten').value='';$('sl').value=1;
+    hoi(n>1?'Đã tạo '+n+' mã':'Đã tạo mã','<p>Gửi mã này cho người dùng:</p><div id="moi">'+ma.map(esc).join('\n')+'</div>','Chép').then(ok=>ok&&chep(ma.join('\n')));
+  });
+};
+$('tim').oninput=$('loc').onchange=ve;
+$('lam').onclick=()=>lam($('lam'),async()=>{},'Đã làm mới.');
+const ra=t=>{phien=null;ds=[];cat(null);$('ds').innerHTML='';$('app').hidden=true;$('cua').hidden=false;$('loi').textContent=t||''};
+$('thoat').onclick=()=>ra();
+async function mo(){
+  const q=await kho('/quyen/'+(phien||nho()).uid);
+  if(q.fields?.key?.booleanValue!==true)throw Error('KHONG_CO');
+  await tai();$('cua').hidden=true;$('app').hidden=false;
+}
+$('cua').onsubmit=async e=>{
+  e.preventDefault();const b=$('cua').querySelector('button');b.disabled=true;$('loi').textContent='Đang vào…';
+  try{const j=await goi(DN+'?key='+KHOA,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('email').value.trim(),password:$('mk').value,returnSecureToken:true})});
+    $('mk').value='';nhan(j.idToken,j.refreshToken,j.localId,+j.expiresIn);await mo()}
+  catch(x){ra(loiGi(x))}finally{b.disabled=false}
+};
+if(nho())mo().catch(e=>['MANG','BAN'].includes(e.message)?($('cua').hidden=false,$('loi').textContent=loiGi(e)+' Tải lại trang để vào tiếp.'):ra(loiGi(e)));else $('cua').hidden=false;
+}</script></body></html>
