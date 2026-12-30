@@ -1,91 +1,67 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><title>Tải MU Idle Controls</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<meta name="description" content="Tải app MU Idle Controls cho điện thoại Android và LDPlayer.">
-<meta name="theme-color" content="#2a0b0c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23f3c56b' stroke-width='2.500'%3E%3Cpath fill='%234a1113' stroke='none' d='M0 0h48v48H0z'/%3E%3Cpath d='M7 8h34v25H7zM17 40h14M24 33v7M14 27V14l6 7 6-7v13M31 15v8q0 4 3 4t3-4v-8'/%3E%3C/svg%3E">
+<meta name="description" content="Tải app MU Idle Controls cho điện thoại Android và LDPlayer."><meta name="theme-color" content="#0c0e16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23f0bf5c' stroke-width='2.500'%3E%3Cpath fill='%23201912' stroke='none' d='M0 0h48v48H0z'/%3E%3Cpath d='M7 8h34v25H7zM17 40h14M24 33v7M14 27V14l6 7 6-7v13M31 15v8q0 4 3 4t3-4v-8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Grenze:wght@800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Philosopher:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--dem:#17070a;--do:#5d1417;--lua:#e2552b;--vang:#f3c56b;--chu:#fff3e2;--mo:#dcbfae}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--dem);color:var(--chu);font:17px/1.6 "Be Vietnam Pro",Roboto,"Segoe UI",sans-serif;overflow-x:clip}
-.khung{max-width:1080px;margin:0 auto;padding:0 20px}
-.dau{background:radial-gradient(90% 75% at 72% 100%,#a92f1d 0,#6d1a19 42%,#2a0b0c 100%);padding:44px 0 56px}
-.dau .khung{display:grid;gap:36px;align-items:center}
-h1{font:800 clamp(56px,15vw,96px)/.84 Grenze,"Be Vietnam Pro",serif;margin:0;color:var(--vang)}
-.dau p{margin:18px 0 26px;max-width:32ch;font-size:19px;line-height:1.5}
-.tai{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:62px;padding:0 34px;background:linear-gradient(#ffdc8c,#e9ac45);color:#2d1205;font-weight:700;font-size:20px;text-decoration:none;border-radius:14px;box-shadow:0 6px 0 #8a4f17,0 16px 30px #0007;transition:transform .08s,box-shadow .08s}
-.tai:hover{background:linear-gradient(#ffe6a8,#f0b850)}.tai:active{transform:translateY(5px);box-shadow:0 1px 0 #8a4f17}
-.tai svg{width:24px;height:24px}
-a:focus-visible{outline:3px solid #fff;outline-offset:4px}
-.ban{display:block;margin-top:20px;font-size:15px;color:#f0cfbd}
-/* Máy đang chạy app: cảnh núi lửa bên trái, cột phím bên phải */
-.may{background:#0a0506;border:2px solid #7d5140;border-radius:26px;padding:10px;box-shadow:0 26px 60px #0009;display:grid;grid-template-columns:minmax(0,1fr) 34%;aspect-ratio:16/9;gap:6px;width:100%;max-width:620px;justify-self:center}
-.canh{border-radius:16px 4px 4px 16px;overflow:hidden;background:#3a0f12}.canh svg{display:block;width:100%;height:100%}
-.cot{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;background:#1b1312;border-radius:4px 16px 16px 4px}
-.phim{position:relative;overflow:hidden;border-radius:7px;background:#332826;display:grid;place-content:center;text-align:center;font-weight:600;font-size:clamp(8.500px,2.300vw,13px);line-height:1.25;color:#f1ddc6;box-shadow:inset 0 -3px 0 #0006}
-.phim i{font-style:normal;font-weight:400;opacity:.75}
-.phim.bat{background:var(--vang)}.phim.bat::before{content:"";position:absolute;inset:-60%;background:conic-gradient(#7a4a16 0 72%,#fff0c2 88%,#7a4a16);animation:chay 3s linear infinite}
-.phim.bat span{position:absolute;inset:2px;border-radius:6px;background:#2f4a35;display:grid;place-content:center}
-@keyframes chay{to{transform:rotate(1turn)}}
-.lua{animation:chop 2.400s ease-in-out infinite alternate}@keyframes chop{from{opacity:.65}}
-h2{font:800 clamp(36px,8vw,48px)/1 Grenze,"Be Vietnam Pro",serif;color:var(--vang);margin:0 0 20px}
-.lam{padding:52px 0}
-.lam dl{display:grid;gap:22px 40px;margin:0}
-.lam dt{font-weight:700;font-size:19px}.lam dd{margin:2px 0 0;color:var(--mo)}
-.cai{background:var(--do);padding:52px 0}
-.hai{display:grid;gap:36px 56px}h3{margin:0 0 12px;font-size:21px}
-ol{list-style:none;margin:0;padding:0;counter-reset:b}
-ol li{counter-increment:b;display:grid;grid-template-columns:38px 1fr;gap:14px;padding:11px 0;align-items:start}
-ol li::before{content:counter(b);height:38px;border-radius:9px;background:var(--vang);color:#2d1205;font-weight:700;display:grid;place-content:center;box-shadow:0 3px 0 #8a4f17}
-ol li span{padding-top:5px}
-.key{padding:52px 0 64px}.key ul{margin:0 0 34px;padding:0;list-style:none;display:grid;gap:14px 40px}
-.key li{padding-left:18px;position:relative;color:var(--mo)}.key li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;background:var(--lua);transform:rotate(45deg)}.key b{color:var(--chu)}
-@media(max-width:600px){.tai{width:100%}}
-@media(min-width:720px){.lam dl{grid-template-columns:repeat(3,1fr)}.hai,.key ul{grid-template-columns:1fr 1fr}}
-@media(min-width:900px){.dau{padding:72px 0 84px}.dau .khung{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{color-scheme:dark;--dem:#0c0e16;--mat:#151925;--mat2:#1d2230;--vien:#2a3040;--chu:#eceae4;--mo:#a3a9b8;--lua:#c8451b;--lua2:#dc5424;--vang:#f0bf5c}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--dem);color:var(--chu);font:16px/1.6 "Be Vietnam Pro","Segoe UI",Roboto,sans-serif}
+.rong{width:100%;max-width:1160px;margin:0 auto;padding:0 20px}
+h1,h2,h3,p,ol,ul{margin:0}h1,h2{font-family:Philosopher,"Palatino Linotype",Georgia,serif;font-weight:700;color:#fff;text-wrap:balance}
+img,svg{display:block}img{max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--vang);outline-offset:3px}
+.dau{position:sticky;top:0;z-index:9;background:#0c0e16f2;border-bottom:1px solid var(--vien)}
+.dau .rong{display:flex;align-items:center;gap:8px;min-height:64px}
+.ten{display:flex;align-items:center;gap:12px;margin-right:auto;color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}.ten svg{width:36px;height:36px;border-radius:8px}
+.dau nav{display:flex;gap:4px;margin-right:12px}.dau nav a{padding:8px 12px;border-radius:8px;color:#cdd1db;text-decoration:none}.dau nav a:hover{background:var(--mat2);color:#fff}
+.nut{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 20px;border-radius:8px;border:1px solid var(--vien);background:var(--mat2);color:var(--chu);font-weight:600;text-decoration:none;white-space:nowrap;transition:background-color .15s}
+.nut:hover{background:#283044}.nut.chinh{background:var(--lua);border-color:var(--lua);color:#fff}.nut.chinh:hover{background:var(--lua2)}.nut.to{min-height:56px;padding:12px 28px;font-size:18px}.nut svg{width:20px;height:20px}
+.hung{position:relative;background:linear-gradient(0deg,var(--dem),#0c0e1600 38%),linear-gradient(90deg,var(--dem) 4%,#0c0e16d9 32%,#0c0e1600 66%),url(anh/nen.jpg) 50% 40%/cover}
+.hung .rong{min-height:600px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:56px;padding-bottom:104px}
+.bao{display:flex;align-items:center;gap:8px;color:var(--vang);font-weight:500}.bao::before{content:"";width:8px;height:8px;border-radius:50%;background:#6fcf97}
+h1{font-size:clamp(40px,5.200vw,64px);line-height:1.1;margin:16px 0;max-width:11em}
+.hung .loi{font-size:18px;max-width:32em;color:#d6d8df;margin-bottom:32px}.hang{display:flex;flex-wrap:wrap;gap:12px}
+.o{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-52px;position:relative}
+.o div{display:grid;grid-template-columns:24px 1fr;column-gap:14px;align-items:center;background:var(--mat);border:1px solid var(--vien);border-radius:12px;padding:16px 20px}.o svg{width:24px;height:24px;color:var(--vang);grid-row:1/3}.o b{font-weight:600;color:#fff}.o span{font-size:14px;color:var(--mo)}
+section{padding:88px 0 0}h2{font-size:clamp(30px,3.400vw,40px);line-height:1.2}.dan{color:var(--mo);margin:8px 0 32px;max-width:44em}
+.man{border:1px solid var(--vien);border-radius:16px;padding:8px;background:var(--mat)}.man img{width:100%;border-radius:8px}
+.the{display:grid;grid-template-columns:1fr 1fr;gap:20px}.the article{background:var(--mat);border:1px solid var(--vien);border-radius:12px;overflow:hidden}.the img{width:100%;aspect-ratio:16/9;object-fit:cover}.the div{padding:20px 24px 24px}
+h3{font-size:18px;font-weight:600;color:#fff;line-height:1.4}.the p,.them p{color:var(--mo);margin-top:4px}
+.them{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:36px}
+.cai{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px}.khoi{background:var(--mat);border:1px solid var(--vien);border-radius:12px;padding:24px}
+ol{list-style:none;padding:0;margin-top:8px;counter-reset:b}ol li{counter-increment:b;display:grid;grid-template-columns:32px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--vien)}ol li:first-child{border:0}ol li:last-child{padding-bottom:0}
+ol li::before{content:counter(b);width:32px;height:32px;border-radius:8px;background:var(--mat2);color:var(--vang);font-weight:600;display:grid;place-content:center}ol li span{padding-top:3px}
+.hoi{display:grid;grid-template-columns:5fr 7fr;gap:24px 64px}.hoi dl{margin:0}.hoi dt{font-weight:600;color:#fff;padding-top:20px;border-top:1px solid var(--vien)}.hoi dt:first-child{border:0;padding-top:4px}.hoi dd{margin:4px 0 20px;color:var(--mo)}.hoi p{color:var(--mo);margin:8px 0 24px}
+footer{margin-top:88px;border-top:1px solid var(--vien);padding:24px 0;color:var(--mo);font-size:14px}
+@media(max-width:860px){.dau nav{display:none}.o{grid-template-columns:1fr 1fr}.them,.cai,.hoi{grid-template-columns:1fr}.them{gap:20px}section{padding-top:64px}footer{margin-top:64px}}
+@media(max-width:600px){.hung{background:linear-gradient(0deg,var(--dem) 42%,#0c0e1633 78%),url(anh/nen-dt.jpg) 50% 0/max(100%,490px) auto no-repeat}.hung .rong{min-height:0;padding-top:248px;padding-bottom:84px}.hung .loi{font-size:16px;margin-bottom:24px}.hang{width:100%}.nut.to{width:100%}.o{gap:8px}.o div{padding:12px;column-gap:10px}.o svg{width:20px;height:20px}.o b{font-size:15px}.o span{font-size:13px}.the{grid-template-columns:1fr}.khoi,.the div{padding:20px}.man{padding:4px;border-radius:12px}.dau .nut{padding:8px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style></head><body>
-<header class="dau"><div class="khung">
-<div><h1>MU Idle Controls</h1><p>Tự về bãi, tự săn boss, tự leo tháp. Bật lên rồi để máy cày.</p>
-<a class="tai" href="MU-Idle-3.30.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.500 10l5.500 5.500 5.500-5.500M4 20.500h16"/></svg>Tải app</a>
-<span class="ban">Bản 3.30 cho Android 7 trở lên, 89 KB</span></div>
-<div class="may" role="img" aria-label="Hình minh họa app: cảnh game bên trái, cột phím điều khiển bên phải">
-<div class="canh"><svg viewBox="0 0 380 330" preserveAspectRatio="xMidYMax slice">
-<defs><linearGradient id="t" x2="0" y2="1"><stop stop-color="#250a14"/><stop offset=".6" stop-color="#8b2419"/><stop offset="1" stop-color="#f07a34"/></linearGradient><linearGradient id="n" x2="0" y2="1"><stop stop-color="#ffd27a"/><stop offset="1" stop-color="#d9431f"/></linearGradient></defs>
-<path fill="url(#t)" d="M0 0h380v330H0z"/><path fill="#ffd9a0" d="M104 42a36 36 0 1 0 28 56 30 30 0 1 1-28-56z"/>
-<path fill="#4e1417" d="M0 232 62 168l38 34 60-92q26 14 54-4l84 118 40-34 42 38v116H0z"/><path fill="#6b1d1b" d="m160 110-60 92 14 60 40-90z"/>
-<path class="lua" fill="url(#n)" d="M160 110q26 14 54-4l12 17-8 22 10 40-9 40-12-46-11-22-5 62-9 38-7-60-9-24-8 22-6-32z"/><path fill="#1d080b" d="M0 262q90-34 190-14t190-18v100H0z"/>
-<g fill="#120406"><path d="M262 250c-6-32-2-58 14-74l-16-26 24 14 10-8 10 8 24-14-16 26c18 16 22 42 14 74l22 6-14 8h-80l-14-8z"/><path d="m262 196-44-34 10 40-16 4 46 26zM326 196l44-34-10 40 16 4-46 26z"/></g>
-<g fill="#ffb03b"><path d="m284 184 9 4-9 3zM306 184l-9 4 9 3z"/></g>
-<rect x="246" y="136" width="96" height="7" rx="3" fill="#0009"/><rect x="246" y="136" width="58" height="7" rx="3" fill="#ff5b3d"/>
-<path class="lua" fill="none" stroke="#ffe7a6" stroke-width="5" stroke-linecap="round" d="M196 288q46-12 56-62M212 300q48-16 58-60"/>
-<path fill="#9c2a2c" d="M108 226q-34 34-38 82l24-10 10 14 24-60z"/>
-<path fill="#33466f" d="m108 270-8 42h18l8-30 12 30h18l-14-44z"/><path fill="#c98b34" d="M98 308h21v8H96zM137 308h21l3 8h-24z"/>
-<path fill="#6f8fca" d="M104 226q20-10 38 0l-2 44q-17 8-34 0z"/><path fill="#c98b34" d="M105 260q18 8 36 0v9q-18 8-36 0z"/>
-<path fill="#a9c1ea" d="M96 236q0-16 16-14l4 16q-10 8-20-2zM132 224q18-4 20 12-8 10-20 4z"/>
-<path stroke="#6f8fca" stroke-width="10" stroke-linecap="round" d="m146 238 18 12"/>
-<path fill="#e8eefb" d="M108 208q0-20 16-20t16 20l-3 12h-26z"/><path fill="#1b1016" d="M116 207h20v5h-8v7h-5v-7h-7z"/><path fill="#c23a35" d="M124 189q-4-16-20-14 10 6 12 18z"/>
-<path fill="#fff6d8" d="m168 250 58-46 10-3-5 9-57 47z"/><path stroke="#f3c56b" stroke-width="6" stroke-linecap="round" d="m161 240 14 19"/></svg></div>
-<div class="cot" aria-hidden="true"><div class="phim">Tiện ích</div><div class="phim">Combo<br><i>1 đến 5</i></div><div class="phim bat"><span>Tự PK<br>BẬT</span></div><div class="phim">Chọn PK<br><i>Tổ đội</i></div><div class="phim bat"><span>Bãi train<br>Ignis</span></div><div class="phim">Leo tháp<br><i>TẮT</i></div></div></div>
-</div></header>
-<section class="lam"><div class="khung"><h2>Bật là chạy</h2><dl>
-<div><dt>Đấu Trường Boss</dt><dd>Vào trước 20 giây, đứng chờ sẵn. Boss bất tử thì chuyển con khác.</dd></div>
-<div><dt>Về bãi train</dt><dd>Chết hay xong sự kiện là quay lại đúng bãi đã chọn.</dd></div>
-<div><dt>Leo tháp</dt><dd>Leo tới tầng mình chọn rồi dừng, tự về bãi.</dd></div>
-<div><dt>Boss cá nhân</dt><dd>Đánh hết lượt miễn phí trong ngày.</dd></div>
-<div><dt>Ưu tiên đánh người</dt><dd>Hết người trong tầm mới đánh boss và quái.</dd></div>
-<div><dt>Tự vào lại</dt><dd>Mất kết nối thì tự đăng nhập, chọn server và chạy tiếp.</dd></div>
-</dl></div></section>
-<section class="cai"><div class="khung"><h2>Cách cài</h2><div class="hai">
-<div><h3>Điện thoại Android</h3><ol><li><span>Bấm Tải app, mở file vừa tải.</span></li><li><span>Máy hỏi thì cho phép cài từ trình duyệt này.</span></li><li><span>Mở app, nhập key, bấm Kích hoạt.</span></li></ol></div>
-<div><h3>LDPlayer trên máy tính</h3><ol><li><span>Bấm Tải app để lưu file về máy.</span></li><li><span>Kéo file thả vào cửa sổ LDPlayer.</span></li><li><span>Mở app, nhập key, bấm Kích hoạt.</span></li></ol></div>
-</div></div></section>
-<section class="key"><div class="khung"><h2>Key dùng thế nào</h2><ul>
-<li><b>Mỗi key cho 1 máy.</b> Mỗi cửa sổ LDPlayer tính là 1 máy.</li>
-<li><b>Có bản mới thì cài đè.</b> Không phải nhập lại key.</li>
-<li><b>Lỡ xóa app</b> thì cài lại rồi nhập key cũ.</li>
-<li><b>Đổi máy hoặc chưa có key</b> thì nhắn người gửi link này.</li></ul>
-<a class="tai" href="MU-Idle-3.30.apk" download>Tải app bản 3.30</a></div></section>
+<header class="dau"><div class="rong"><a class="ten" href="#"><svg viewBox="0 0 48 48" fill="none" stroke="#f0bf5c" stroke-width="2.5" aria-hidden="true"><path fill="#201912" stroke="none" d="M0 0h48v48H0z"/><path d="M7 8h34v25H7zM17 40h14M24 33v7M14 27V14l6 7 6-7v13M31 15v8q0 4 3 4t3-4v-8"/></svg>MU Idle Controls</a>
+<nav><a href="#tinh-nang">Tính năng</a><a href="#cach-cai">Cách cài</a><a href="#key">Key</a></nav><a class="nut chinh" href="MU-Idle-3.30.apk" download>Tải app</a></div></header>
+<div class="hung"><div class="rong"><p class="bao">Bản 3.30, cập nhật 30/12/2026</p><h1>Treo MU Idle, khỏi ngồi canh</h1>
+<p class="loi">App mở sẵn game, tự giữ bãi train, vào Đấu Trường Boss đúng giờ, leo tháp và tự vào lại khi mất mạng.</p>
+<div class="hang"><a class="nut chinh to" href="MU-Idle-3.30.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Tải app cho Android</a><a class="nut to" href="#cach-cai">Xem cách cài</a></div></div></div>
+<div class="rong o">
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.500"/><path d="M10.500 18.500h3"/></svg><b>Điện thoại</b><span>Android 7 trở lên</span></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><b>LDPlayer</b><span>Kéo thả là cài</span></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6"/></svg><b>Nhẹ 89 KB</b><span>Tải trong vài giây</span></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="15" r="5"/><path d="m11.500 11.500 8.500-8.500M16 7l3 3"/></svg><b>Dùng bằng key</b><span>Mỗi key cho 1 máy</span></div></div>
+<main>
+<section><div class="rong"><h2>Game bên trái, phím bên phải</h2><p class="dan">Mọi nút bật tắt nằm ở cột phải, không che màn hình chơi. Thích gọn thì thu cột lại còn vài phím.</p><div class="man"><img src="anh/app.jpg" width="1920" height="1080" alt="Màn hình app: game MU Idle bên trái, cột phím điều khiển bên phải"></div></div></section>
+<section id="tinh-nang"><div class="rong"><h2>App tự làm những gì</h2><p class="dan">Bật mục nào thì app chạy mục đó, tắt lúc nào cũng được.</p><div class="the">
+<article><img src="anh/dau-truong.jpg" width="900" height="506" loading="lazy" alt="Đánh boss Kundun trong Đấu Trường Boss"><div><h3>Đấu Trường Boss</h3><p>Vào trước 20 giây và đứng chờ sẵn. Boss bất tử thì chuyển sang con khác.</p></div></article>
+<article><img src="anh/bai-train.jpg" width="900" height="506" loading="lazy" alt="Đánh quái ở bãi Núi Lửa Ignis"><div><h3>Giữ bãi train</h3><p>Chết hoặc xong sự kiện là quay lại đúng bãi đã lưu.</p></div></article>
+<article><img src="anh/leo-thap.jpg" width="900" height="506" loading="lazy" alt="Đánh quái trong Tháp Thử Thách"><div><h3>Leo tháp</h3><p>Leo tới tầng mình đặt thì dừng, rồi về bãi train.</p></div></article>
+<article><img src="anh/boss-ca-nhan.jpg" width="900" height="506" loading="lazy" alt="Đánh Boss Cá Nhân Orc Vương"><div><h3>Boss Cá Nhân</h3><p>Đánh hết lượt miễn phí trong ngày, không mua thêm lượt.</p></div></article></div>
+<div class="them"><div><h3>Ưu tiên đánh người</h3><p>Có đối thủ gần thì đánh trước, hết người mới đánh boss và quái.</p></div><div><h3>Tự vào lại</h3><p>Mất kết nối thì tự đăng nhập, chọn server và chạy tiếp.</p></div><div><h3>Dọn thông báo</h3><p>Tự nhận thư, nhận thưởng và đóng bảng kết quả.</p></div></div></div></section>
+<section id="cach-cai"><div class="rong"><h2>Cách cài</h2><div class="cai">
+<div class="khoi"><h3>Điện thoại Android</h3><ol><li><span>Bấm Tải app, mở file vừa tải.</span></li><li><span>Máy hỏi thì cho phép cài từ trình duyệt này.</span></li><li><span>Mở app, nhập key, bấm Kích hoạt.</span></li></ol></div>
+<div class="khoi"><h3>LDPlayer trên máy tính</h3><ol><li><span>Bấm Tải app để lưu file về máy.</span></li><li><span>Kéo file thả vào cửa sổ LDPlayer.</span></li><li><span>Mở app, nhập key, bấm Kích hoạt.</span></li></ol></div></div></div></section>
+<section id="key"><div class="rong hoi"><div><h2>Về key</h2><p>Chưa có key thì nhắn người gửi link này để lấy.</p><a class="nut chinh to" href="MU-Idle-3.30.apk" download>Tải bản 3.30</a></div>
+<dl><dt>Một key dùng được mấy máy?</dt><dd>Một máy. Mỗi cửa sổ LDPlayer tính là 1 máy.</dd><dt>Có bản mới thì sao?</dt><dd>Tải về cài đè lên bản cũ, không phải nhập lại key.</dd><dt>Lỡ xóa app thì sao?</dt><dd>Cài lại rồi nhập key cũ.</dd><dt>Muốn đổi sang máy khác?</dt><dd>Nhắn người gửi key để gỡ máy cũ, rồi nhập key ở máy mới.</dd></dl></div></section>
+</main><footer><div class="rong">MU Idle Controls, bản 3.30</div></footer>
 </body></html>
