@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Mua key MU Idle Controls</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#2a0b0c">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Grenze:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--dem:#17070a;--vang:#f3c56b;--chu:#fff3e2;--mo:#dcbfae}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:radial-gradient(90% 60% at 70% 100%,#8d2a1b 0,#5d1417 45%,#2a0b0c 100%) fixed,#2a0b0c;color:var(--chu);font:17px/1.55 "Be Vietnam Pro",Roboto,"Segoe UI",sans-serif}
+main{max-width:920px;margin:0 auto;padding:24px 20px 56px}
+a{color:var(--vang)}h1{font:800 clamp(42px,11vw,64px)/.9 Grenze,"Be Vietnam Pro",serif;color:var(--vang);margin:22px 0 10px}
+.gia{font-size:20px;margin:0 0 26px}
+.don{display:grid;gap:28px}
+.qr{background:#fff;border-radius:16px;padding:14px;width:100%;max-width:330px;justify-self:center}.qr canvas{display:block;width:100%;image-rendering:pixelated}
+.nh{display:flex;gap:8px;margin-bottom:14px}.nh button{flex:1}
+button{font:600 16px/1.2 inherit;font-family:inherit;color:var(--chu);background:#3d1a19;border:0;border-radius:10px;min-height:46px;padding:0 16px;cursor:pointer;box-shadow:inset 0 -3px 0 #0006}
+button:hover{background:#512321}button:active{transform:translateY(2px)}button[aria-pressed=true]{background:var(--vang);color:#2d1205}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+dl{margin:0}dl div{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:11px 0;border-bottom:1px solid #ffffff1f}
+dt{color:var(--mo);font-size:15px}dd{margin:0;grid-column:1;font-weight:700;overflow-wrap:anywhere}dl button{grid-area:1/2/3/3}
+.cho{display:flex;gap:12px;align-items:center;margin:20px 0 0;font-weight:600}.cho i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--vang);animation:nhay 1.2s ease-in-out infinite alternate}@keyframes nhay{to{opacity:.25}}
+.nho{color:var(--mo);font-size:15px;margin:10px 0 0}
+.key{background:var(--dem);border:2px solid var(--vang);border-radius:16px;padding:24px;max-width:620px}
+.key output{display:block;font:700 clamp(18px,5.200vw,26px)/1.3 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;color:var(--vang);margin:8px 0 18px;user-select:all}
+.key button{margin:0 8px 8px 0}.chinh{background:var(--vang);color:#2d1205}.chinh:hover{background:#ffdc8c}
+@media(min-width:760px){.don{grid-template-columns:330px 1fr;gap:44px;align-items:start}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><main>
+<a href="../">Về trang tải app</a>
+<h1>Mua key</h1>
+<p class="gia" id="gia"></p>
+<p id="dong" hidden>Hiện chưa mở bán. Cần key thì nhắn người gửi link này.</p>
+<section class="don" id="don" hidden>
+<div class="qr"><canvas id="qr" role="img" aria-label="Mã QR chuyển khoản"></canvas></div>
+<div><div class="nh" id="nh"></div>
+<dl>
+<div><dt>Số tài khoản</dt><dd id="so"></dd><button data-c="so">Chép</button></div>
+<div><dt>Chủ tài khoản</dt><dd id="ten"></dd></div>
+<div><dt>Số tiền</dt><dd id="tien"></dd><button data-c="tien">Chép</button></div>
+<div><dt>Nội dung, giữ nguyên từng chữ</dt><dd id="nd"></dd><button data-c="nd">Chép</button></div>
+</dl>
+<p class="cho" role="status"><i></i><span id="tt">Đang chờ tiền về</span></p>
+<p class="nho">Dùng điện thoại này để chuyển thì lưu ảnh QR, rồi mở app ngân hàng và chọn quét từ ảnh. Tiền về là key hiện ngay tại đây.</p>
+<p class="nho">Mỗi mã QR mua 1 key, chỉ quét một lần.</p>
+<p><button id="luu">Lưu ảnh QR</button></p></div>
+</section>
+<section class="key" id="co" hidden>
+<div id="coOk"><b>Đã nhận tiền. Key của bạn:</b><output id="ma"></output>
+<button class="chinh" id="chep">Chép key</button><button id="them">Mua thêm key</button>
+<p class="nho">Mở app, dán key, bấm Kích hoạt. Lưu key lại để dùng khi cài lại app. Quên thì xem nội dung chuyển khoản trong lịch sử ngân hàng, đó chính là key.</p></div>
+<div id="coThu"><b id="thuT"></b><p id="thuN"></p><button id="xem">Kiểm tra lại</button><button id="moi">Tạo mã QR mới</button></div>
+</section>
+</main>
+<script src="qrcode.js"></script><script src="tai-khoan.js"></script>
+<script>
+'use strict';
+const $=i=>document.getElementById(i),KHO='https://firestore.googleapis.com/v1/projects/gen-lang-client-0984762188/databases/(default)/documents/muKey/';
+const taoMa=()=>[...crypto.getRandomValues(new Uint8Array(10))].map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+const nho={doc(){try{return localStorage.getItem('muDon')}catch{return null}},ghi(v){try{localStorage.setItem('muDon',v)}catch{}}};
+let duoi,nh=0,hen=0,batDau=0,xong=false,dangHoi=false;
+/* Chuỗi VietQR theo chuẩn NAPAS, vẽ ngay trên máy khách nên mã không đi qua trang nào khác */
+const o=(id,v)=>id+String(v.length).padStart(2,'0')+v;
+function crc(s){let c=0xFFFF;for(const k of s){c^=k.charCodeAt(0)<<8;for(let i=0;i<8;i++)c=c&0x8000?(c<<1^0x1021)&0xFFFF:c<<1&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
+function vietQR(t,tien,nd){const s=o('00','01')+o('01','12')+o('38',o('00','A000000727')+o('01',o('00',t.bin)+o('01',t.so))+o('02','QRIBFTTA'))+o('53','704')+o('54',String(tien))+o('58','VN')+o('62',o('08',nd))+'6304';return s+crc(s)}
+function ve(){
+  const t=NHAN[nh],nd='HUYDZ'+duoi,q=qrcode(0,'M');q.addData(vietQR(t,GIA,nd));q.make();
+  const n=q.getModuleCount(),k=10,le=4,c=$('qr'),x=c.getContext('2d');c.width=c.height=(n+le*2)*k;x.fillStyle='#fff';x.fillRect(0,0,c.width,c.width);x.fillStyle='#000';
+  for(let r=0;r<n;r++)for(let l=0;l<n;l++)if(q.isDark(r,l))x.fillRect((l+le)*k,(r+le)*k,k,k);
+  $('so').textContent=t.so;$('ten').textContent=t.ten;$('tien').textContent=GIA.toLocaleString('vi-VN')+'đ';$('nd').textContent=nd;
+  $('nh').innerHTML='';$('nh').hidden=NHAN.length<2;NHAN.forEach((b,i)=>{const e=document.createElement('button');e.textContent=b.nganHang;e.setAttribute('aria-pressed',i===nh);e.onclick=()=>{nh=i;ve()};$('nh').append(e)});
+}
+function hien(p){$('don').hidden=p!=='don';$('co').hidden=p==='don';$('coOk').hidden=p!=='ok';$('coThu').hidden=p!=='thu'}
+async function hoi(){
+  clearTimeout(hen);if(xong||dangHoi||document.hidden)return;
+  dangHoi=true;const ma='HUYDZ-'+duoi;
+  try{
+    const r=await fetch(KHO+ma,{cache:'no-store'});
+    if(r.ok){const f=(await r.json()).fields||{};
+      if(f.thuHoi?.booleanValue){const thieu=(f.ten?.stringValue||'').startsWith('Thiếu tiền');xong=true;
+        $('thuT').textContent=thieu?'Tiền về chưa đủ '+GIA.toLocaleString('vi-VN')+'đ':'Key này đang bị khóa';
+        $('thuN').textContent='Nhắn người bán kèm ảnh chuyển khoản và mã '+ma+' để được mở key. Đừng chuyển thêm vào mã cũ.';hien('thu')}
+      else{xong=true;$('ma').textContent=ma;hien('ok')}
+    }else if(r.status===404)$('tt').textContent=Date.now()-batDau>300000?'Chưa thấy tiền về. Đã chuyển rồi thì cứ để trang này mở, hoặc nhắn người bán.':'Đang chờ tiền về';
+    else throw 0;
+  }catch{$('tt').textContent='Chưa kiểm tra được, đang thử lại'}
+  dangHoi=false;const lau=Date.now()-batDau;
+  if(!xong){if(lau<1800000)hen=setTimeout(hoi,lau<180000?4000:15000);else $('tt').textContent='Đã tạm dừng kiểm tra. Tải lại trang để xem tiếp.'}
+}
+function mo(m){duoi=m;nho.ghi(m);xong=false;batDau=Date.now();$('tt').textContent='Đang chờ tiền về';ve();hien('don');hoi()}
+async function chep(s,b){let ok=true;try{await navigator.clipboard.writeText(s)}catch{const a=document.createElement('textarea');a.value=s;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+  const c=b.dataset.chu||(b.dataset.chu=b.textContent);b.textContent=ok?'Đã chép':'Không chép được';setTimeout(()=>b.textContent=c,1500)}
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>chep(b.dataset.c==='tien'?String(GIA):$(b.dataset.c).textContent,b));
+$('chep').onclick=e=>chep($('ma').textContent,e.target);
+$('them').onclick=$('moi').onclick=()=>mo(taoMa());
+$('xem').onclick=()=>{xong=false;batDau=Date.now();hoi()};
+$('luu').onclick=()=>{const a=document.createElement('a');a.href=$('qr').toDataURL('image/png');a.download='QR-mua-key.png';a.click()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&duoi)hoi()});
+$('gia').textContent=GIA.toLocaleString('vi-VN')+'đ, dùng vĩnh viễn, cho 1 máy.';
+if(!window.NHAN||!NHAN.length)$('dong').hidden=false;
+else{const cu=nho.doc();mo(/^[0-9A-F]{20}$/.test(cu||'')?cu:taoMa())}
+</script></body></html>
